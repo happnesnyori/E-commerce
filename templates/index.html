@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Clothes Store{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center text-white py-5" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1920x600')">
+    <div class="container">
+        <h1 class="display-4">Welcome to Clothes Store</h1>
+        <p class="lead">Discover the latest fashion trends at affordable prices</p>
+        <a href="{{ url_for('main.products') }}" class="btn btn-primary btn-lg">Shop Now</a>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="container my-5">
+    <h2 class="text-center mb-4">Featured Products</h2>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <img src="{{ url_for('static', filename='uploads/' + product.get_primary_image()) if product.get_primary_image() else 'https://via.placeholder.com/300' }}" 
+                     class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">
+                        <a href="{{ url_for('main.product_detail', product_id=product.id) }}" class="text-decoration-none text-dark">
+                            {{ product.name }}
+                        </a>
+                    </h5>
+                    <p class="card-text text-muted">{{ product.category }}</p>
+                    <p class="card-text">${{ "%.2f"|format(product.price) }}</p>
+                    <div class="mt-auto">
+                        <a href="{{ url_for('main.product_detail', product_id=product.id) }}" class="btn btn-outline-primary btn-sm me-2">View Details</a>
+                        {% if session.user_id and session.role == 'customer' %}
+                        <button class="btn btn-primary btn-sm add-to-cart" data-product-id="{{ product.id }}">Add to Cart</button>
+                        {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-sm">Add to Cart</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Shop by Category</h2>
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('main.products', category='T-Shirts') }}" class="text-decoration-none">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <i class="fas fa-tshirt fa-3x mb-3"></i>
+                            <h5>T-Shirts</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('main.products', category='Jeans') }}" class="text-decoration-none">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <i class="fas fa-shopping-bag fa-3x mb-3"></i>
+                            <h5>Jeans</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('main.products', category='Hoodies') }}" class="text-decoration-none">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <i class="fas fa-tshirt fa-3x mb-3"></i>
+                            <h5>Hoodies</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('main.products', category='Dresses') }}" class="text-decoration-none">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <i class="fas fa-female fa-3x mb-3"></i>
+                            <h5>Dresses</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

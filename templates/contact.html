@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Clothes Store{% endblock %}
+
+{% block content %}
+<!-- Contact Section -->
+<section class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-4 mb-4">Contact Us</h1>
+            <p class="lead mb-5">
+                We'd love to hear from you! Get in touch with our team for any questions,
+                feedback, or support you may need.
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Get In Touch</h3>
+            <div class="mb-3">
+                <i class="fas fa-map-marker-alt me-2"></i>
+                <strong>Address:</strong><br>
+                123 Fashion Street<br>
+                Style City, SC 12345
+            </div>
+            <div class="mb-3">
+                <i class="fas fa-phone me-2"></i>
+                <strong>Phone:</strong><br>
+                (555) 123-4567
+            </div>
+            <div class="mb-3">
+                <i class="fas fa-envelope me-2"></i>
+                <strong>Email:</strong><br>
+                info@clothesstore.com
+            </div>
+            <div class="mb-3">
+                <i class="fas fa-clock me-2"></i>
+                <strong>Business Hours:</strong><br>
+                Monday - Friday: 9:00 AM - 6:00 PM<br>
+                Saturday: 10:00 AM - 4:00 PM<br>
+                Sunday: Closed
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h3>Send us a Message</h3>
+            <form>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="subject" class="form-label">Subject</label>
+                    <input type="text" class="form-control" id="subject" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3>Find Us</h3>
+            <div class="ratio ratio-16x9">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.241264875458!2d-73.98784868459375!3d40.75889597932781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1643123456789!5m2!1sen!2sus"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

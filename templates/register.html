@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Clothes Store{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Create Account</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" novalidate>
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Username -->
+                        <div class="mb-3">
+                            {% if form.username.errors %}
+                                {{ form.username(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.username.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.username(class="form-control", placeholder="Username") }}
+                            {% endif %}
+                            <label class="form-label">{{ form.username.label }}</label>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="mb-3">
+                            {% if form.email.errors %}
+                                {{ form.email(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.email.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.email(class="form-control", placeholder="Email Address") }}
+                            {% endif %}
+                            <label class="form-label">{{ form.email.label }}</label>
+                        </div>
+                        
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            {% if form.full_name.errors %}
+                                {{ form.full_name(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.full_name.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.full_name(class="form-control", placeholder="Full Name") }}
+                            {% endif %}
+                            <label class="form-label">{{ form.full_name.label }}</label>
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            {% if form.phone.errors %}
+                                {{ form.phone(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.phone.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.phone(class="form-control", placeholder="Phone Number") }}
+                            {% endif %}
+                            <label class="form-label">{{ form.phone.label }}</label>
+                        </div>
+                        
+                        <!-- Address -->
+                        <div class="mb-3">
+                            {% if form.address.errors %}
+                                {{ form.address(class="form-control is-invalid", rows="3") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.address.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.address(class="form-control", placeholder="Address", rows="3") }}
+                            {% endif %}
+                            <label class="form-label">{{ form.address.label }}</label>
+                        </div>
+                        
+                        <!-- Password -->
+                        <div class="mb-3">
+                            {% if form.password.errors %}
+                                {{ form.password(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.password.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.password(class="form-control", placeholder="Password") }}
+                            {% endif %}
+                            <label class="form-label">{{ form.password.label }}</label>
+                        </div>
+                        
+                        <!-- Confirm Password -->
+                        <div class="mb-3">
+                            {% if form.confirm_password.errors %}
+                                {{ form.confirm_password(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.confirm_password.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.confirm_password(class="form-control", placeholder="Confirm Password") }}
+                            {% endif %}
+                            <label class="form-label">{{ form.confirm_password.label }}</label>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Register</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Login Link -->
+            <p class="text-center mt-3">
+                Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

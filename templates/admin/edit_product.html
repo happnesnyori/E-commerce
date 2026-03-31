@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Admin Panel</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('admin.dashboard') }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                    <a href="{{ url_for('admin.orders') }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-shopping-bag me-2"></i>Orders
+                    </a>
+                    <a href="{{ url_for('admin.products') }}" class="list-group-item list-group-item-action active">
+                        <i class="fas fa-box me-2"></i>Products
+                    </a>
+                    <a href="{{ url_for('admin.customers') }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-users me-2"></i>Customers
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-md-9">
+            <a href="{{ url_for('admin.products') }}" class="btn btn-secondary mb-3">
+                <i class="fas fa-arrow-left"></i> Back to Products
+            </a>
+            
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Edit Product</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data" novalidate>
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Product Name -->
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.name.label }}</label>
+                            {% if form.name.errors %}
+                                {{ form.name(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.name.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.name(class="form-control") }}
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.description.label }}</label>
+                            {% if form.description.errors %}
+                                {{ form.description(class="form-control is-invalid", rows="4") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.description.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.description(class="form-control", rows="4") }}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row">
+                            <!-- Price -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ form.price.label }}</label>
+                                {% if form.price.errors %}
+                                    {{ form.price(class="form-control is-invalid") }}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.price.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% else %}
+                                    {{ form.price(class="form-control") }}
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Category -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ form.category.label }}</label>
+                                {% if form.category.errors %}
+                                    {{ form.category(class="form-control is-invalid") }}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.category.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% else %}
+                                    {{ form.category(class="form-control") }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <!-- Size -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ form.size.label }}</label>
+                                {% if form.size.errors %}
+                                    {{ form.size(class="form-control is-invalid") }}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.size.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% else %}
+                                    {{ form.size(class="form-control") }}
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Color -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ form.color.label }}</label>
+                                {% if form.color.errors %}
+                                    {{ form.color(class="form-control is-invalid") }}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.color.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% else %}
+                                    {{ form.color(class="form-control") }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Stock -->
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.stock.label }}</label>
+                            {% if form.stock.errors %}
+                                {{ form.stock(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.stock.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.stock(class="form-control") }}
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Image Upload -->
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.image.label }}</label>
+                            {% if form.image.errors %}
+                                {{ form.image(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.image.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.image(class="form-control") }}
+                            {% endif %}
+                            <small class="text-muted">Supported formats: JPG, PNG, GIF (Leave empty to keep current image)</small>
+                        </div>
+                        
+                        <!-- Additional Images -->
+                        <div class="mb-4">
+                            <h5>Product Images</h5>
+                            <p class="text-muted small">Add multiple images to allow customers to view the product from different angles</p>
+                            
+                            <!-- Existing Images -->
+                            {% if product.images %}
+                            <div class="mb-3">
+                                <h6>Current Images:</h6>
+                                <div class="row g-2">
+                                    {% for img in product.images %}
+                                    <div class="col-md-3">
+                                        <div class="card">
+                                            <img src="{{ url_for('static', filename='uploads/' + img.image_url) }}" 
+                                                 class="card-img-top" alt="{{ img.alt_text }}" style="height: 100px; object-fit: cover;">
+                                            <div class="card-body p-2">
+                                                <form action="{{ url_for('admin.delete_product_image', image_id=img.id) }}" method="POST" class="d-inline">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                                            onclick="return confirm('Delete this image?')">Delete</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            <!-- Add New Images -->
+                            <div id="image-upload-section">
+                                <div class="image-upload-item mb-2">
+                                    <div class="input-group">
+                                        <input type="file" name="additional_images" class="form-control" 
+                                               accept="image/*" multiple>
+                                        <button type="button" class="btn btn-outline-secondary remove-image" 
+                                                style="display: none;">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="add-image-btn" class="btn btn-outline-primary btn-sm">Add Another Image</button>
+                        </div>
+                        
+                        <!-- Submit Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('admin.products') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Update Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const addImageBtn = document.getElementById('add-image-btn');
+    const imageUploadSection = document.getElementById('image-upload-section');
+    let imageCount = 1;
+    
+    addImageBtn.addEventListener('click', function() {
+        imageCount++;
+        const newImageItem = document.createElement('div');
+        newImageItem.className = 'image-upload-item mb-2';
+        newImageItem.innerHTML = `
+            <div class="input-group">
+                <input type="file" name="additional_images" class="form-control" accept="image/*">
+                <button type="button" class="btn btn-outline-secondary remove-image">Remove</button>
+            </div>
+        `;
+        imageUploadSection.appendChild(newImageItem);
+        updateRemoveButtons();
+    });
+    
+    function updateRemoveButtons() {
+        const imageItems = document.querySelectorAll('.image-upload-item');
+        imageItems.forEach((item, index) => {
+            const removeBtn = item.querySelector('.remove-image');
+            if (imageItems.length > 1) {
+                removeBtn.style.display = 'inline-block';
+                removeBtn.onclick = function() {
+                    item.remove();
+                    updateRemoveButtons();
+                };
+            } else {
+                removeBtn.style.display = 'none';
+            }
+        });
+    }
+    
+    updateRemoveButtons();
+});
+</script>
+{% endblock %}
